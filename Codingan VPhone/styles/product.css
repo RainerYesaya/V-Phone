@@ -1,0 +1,247 @@
+.product-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: url("../images/product-header.png") no-repeat center center;
+  background-size: cover;
+  min-height: 200px;
+
+  h1 {
+    font-size: 2.6em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-top: 5px;
+    font-size: 1.2em;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+
+    .header-content {
+      max-width: 100%;
+
+      h1 {
+        font-size: 2em;
+      }
+
+      p {
+        font-size: 1em;
+      }
+    }
+
+    .header-image {
+      display: none;
+    }
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto 60px auto;
+  padding: 0 10px;
+
+  .product-card {
+    background: linear-gradient(120deg, #f6f6f6 80%, #eaf6ff 100%);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(33, 28, 36, 0.1);
+    padding: 22px 16px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-height: 260px;
+    transition: box-shadow 0.22s, transform 0.22s, background 0.22s;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUpProduct 0.7s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+
+    &:hover {
+      box-shadow: 0 12px 36px rgba(33, 28, 36, 0.16);
+      transform: translateY(-6px) scale(1.025);
+      background: linear-gradient(120deg, #eaf6ff 80%, #f6f6f6 100%);
+    }
+
+    .star {
+      width: 20px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 2px 8px #eaf6ff);
+    }
+
+    .phone-img {
+      width: 100%;
+      max-width: 160px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      /* box-shadow: 0 2px 8px rgba(33, 28, 36, 0.08); */
+      transition: transform 0.22s;
+    }
+
+    &:hover .phone-img {
+      transform: scale(1.06) rotate(-1deg);
+    }
+
+    .phone-name {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+      color: #211c24;
+      text-align: center;
+    }
+
+    .phone-desc {
+      color: #666;
+      font-size: 0.97rem;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .phone-price {
+      color: #2596be;
+      font-weight: 600;
+      font-size: 1.07rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .buy-btn {
+      background: #2596be;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 2px 8px rgba(33, 28, 36, 0.06);
+
+      &:hover {
+        background: #176b8a;
+        transform: scale(1.06);
+        box-shadow: 0 4px 16px rgba(33, 28, 36, 0.13);
+      }
+    }
+  }
+}
+
+.product-filter {
+  display: flex;
+  gap: 24px;
+  margin: 18px 0 32px 0;
+  font-size: 1.08rem;
+  justify-content: center;
+
+  label {
+    cursor: pointer;
+    font-weight: 600;
+    color: #2596be;
+    padding: 7px 22px;
+    border-radius: 8px;
+    background: #f6f6f6;
+    border: 2px solid transparent;
+    transition: background 0.18s, color 0.18s, border 0.18s, box-shadow 0.18s;
+    box-shadow: 0 2px 8px rgba(33, 28, 36, 0.04);
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    user-select: none;
+  }
+
+  input[type="radio"] {
+    accent-color: #2596be;
+    margin-right: 6px;
+    appearance: none;
+    width: 0;
+    height: 0;
+    position: absolute;
+    left: -9999px;
+  }
+
+  input[type="radio"]:checked + span,
+  label:has(input[type="radio"]:checked) {
+    background: #2596be;
+    color: #fff;
+    border: 2px solid #2596be;
+    box-shadow: 0 4px 16px rgba(37, 150, 190, 0.1);
+  }
+
+  label:hover {
+    background: #eaf6ff;
+    color: #176b8a;
+  }
+}
+
+@keyframes fadeUpProduct {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .product-filter {
+    gap: 10px;
+    font-size: 0.99rem;
+    label {
+      padding: 6px 10px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    .product-card {
+      padding: 14px 6px 12px 6px;
+      min-height: 180px;
+      .phone-img {
+        max-width: 100%;
+        height: 100px;
+      }
+      .phone-name {
+        font-size: 1rem;
+      }
+      .phone-desc {
+        font-size: 0.93rem;
+      }
+      .phone-price {
+        font-size: 0.99rem;
+      }
+      .buy-btn {
+        font-size: 0.97rem;
+        padding: 6px 12px;
+      }
+    }
+  }
+}
+@media (max-width: 600px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    .product-card {
+      padding: 10px 2px 10px 2px;
+      min-height: 120px;
+      .phone-img {
+        height: 70px;
+      }
+    }
+  }
+}

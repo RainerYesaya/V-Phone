@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: var(white, linear-gradient(180deg, #fcfcfc 51.92%, #c7c7c7 100%));
+}
+
+.container {
+  padding-left: 140px !important;
+  padding-right: 140px !important;
+
+  @media (max-width: 1024px) {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  @media (max-width: 768px) {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 10px 40px;
+  color: black;
+  position: relative;
+  z-index: 1000;
+
+  .selected {
+    color: #2596be !important;
+  }
+
+  .logo {
+    img {
+      width: 120px;
+      height: auto;
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+
+    a {
+      text-decoration: none;
+      color: black;
+      font-size: 1em;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #2596be;
+      }
+    }
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+
+    div {
+      width: 25px;
+      height: 3px;
+      background-color: black;
+      margin: 3px 0;
+    }
+  }
+}
+
+.footer {
+  background: url("../images/footer-bg.png") no-repeat center center;
+  background-size: cover;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 40px;
+
+  .footer-logo {
+    img {
+      width: 150px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+  }
+
+  p {
+    font-size: 0.9em;
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: white;
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      width: 150px;
+      gap: 5px;
+      border-radius: 5px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease-in-out;
+
+      &.active {
+        display: flex;
+        transform: scaleY(1);
+      }
+
+      a {
+        margin: 10px 0;
+      }
+    }
+
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  .footer {
+    padding: 20px 10px;
+
+    .footer-logo {
+      img {
+        width: 80px;
+      }
+    }
+
+    p {
+      font-size: 0.8em;
+    }
+  }
+}

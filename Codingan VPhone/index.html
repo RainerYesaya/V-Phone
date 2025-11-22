@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>V Phone</title>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/home.css" />
+  </head>
+  <body>
+    <nav class="navbar container">
+      <div class="logo"><img src="images/logo.png" alt="V Phone" /></div>
+      <div class="nav-links">
+        <a href="index.html" class="selected">Home</a>
+        <a href="product.html">Product</a>
+        <a href="promotion.html">Promotion</a>
+        <a href="about.html">About Us</a>
+        <a href="register.html">Register</a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+
+    <div class="header">
+      <div class="product-content">
+        <img
+          src="images/home-header-phone.png"
+          alt="iPhone 16 Pro"
+          class="phone-image"
+        />
+
+        <div class="product-info">
+          <p>Our Best Seller</p>
+          <h1>iPhone 16 Pro</h1>
+
+          <div class="inline">
+            <p class="price">$2500</p>
+
+            <div class="star-rating">
+              <img src="images/star.svg" alt="Star" />
+              <img src="images/star.svg" alt="Star" />
+              <img src="images/star.svg" alt="Star" />
+              <img src="images/star.svg" alt="Star" />
+              <img src="images/star.svg" alt="Star" />
+              <span>5.0 (250)</span>
+            </div>
+          </div>
+
+          <a href="product.html"><button class="buy-btn">Buy Now</button></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2>Ongoing Promotions</h2>
+      <hr />
+      <div class="promotion-container"></div>
+
+      <h2>Recommended</h2>
+      <hr />
+      <div class="recommended-container"></div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="images/logo.png" alt="V Phone Logo" />
+      </div>
+      <p>Copyright © 2025 V-PHONE Store, LLC. All Rights Reserved.</p>
+    </footer>
+
+    <script type="module" src="js/home.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

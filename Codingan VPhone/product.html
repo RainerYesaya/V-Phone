@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product | V Phone</title>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/product.css" />
+  </head>
+  <body>
+    <nav class="navbar container">
+      <div class="logo"><img src="images/logo.png" alt="V Phone" /></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="product.html" class="selected">Product</a>
+        <a href="promotion.html">Promotion</a>
+        <a href="about.html">About Us</a>
+        <a href="register.html">Register</a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+
+    <header class="product-header container">
+      <h1>Product Page</h1>
+      <p>Discover the perfect smartphone that matches your needs.</p>
+    </header>
+
+    <div class="container">
+      <div class="product-filter">
+        <label>
+          <input type="radio" name="productType" value="camera" checked />
+          <span>Camera</span>
+        </label>
+        <label>
+          <input type="radio" name="productType" value="gaming" />
+          <span>Gaming</span>
+        </label>
+        <label>
+          <input type="radio" name="productType" value="budget" />
+          <span>Budget</span>
+        </label>
+      </div>
+    </div>
+    <div class="container">
+      <div class="product-grid"></div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="images/logo.png" alt="V Phone Logo" />
+      </div>
+      <p>Copyright © 2025 V-PHONE Store, LLC. All Rights Reserved.</p>
+    </footer>
+
+    <script type="module" src="js/product.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,369 @@
+@keyframes phoneFloat {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.header {
+  background: linear-gradient(90deg, #211c24 0.29%, #0c2647 99.73%);
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  width: 100%;
+
+  .product-content {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+
+    .phone-image {
+      width: 300px;
+      height: auto;
+      transition: transform 0.3s cubic-bezier(0.77, 0, 0.18, 1),
+        box-shadow 0.22s;
+      animation: phoneFloat 3s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 1;
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(33, 28, 36, 0.13);
+
+      &:hover {
+        transform: scale(1.07) rotate(-2deg);
+        box-shadow: 0 16px 48px rgba(37, 150, 190, 0.18);
+      }
+    }
+
+    .product-info {
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        margin-top: 0;
+        letter-spacing: 0.01em;
+        color: #fff;
+        font-weight: 800;
+        text-shadow: 0 2px 8px #2596be33;
+      }
+
+      p {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #b6e0f7;
+        margin-bottom: 10px;
+      }
+
+      .inline {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .price {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+        margin-top: 0;
+        background-color: #2596be;
+        color: #fff;
+        font-weight: bold;
+        padding: 3px 10px;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px #2596be33;
+      }
+
+      .star-rating {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+
+        img {
+          width: 20px;
+          height: 20px;
+        }
+
+        span {
+          margin-left: 8px;
+          font-size: 1rem;
+          color: #fff;
+        }
+      }
+
+      .buy-btn {
+        background: transparent;
+        color: #2596be;
+        padding: 10px 24px;
+        margin-top: 25px;
+        font-size: 1.2rem;
+        border: 2px solid #2596be;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s, color 0.3s, transform 0.18s,
+          box-shadow 0.18s;
+
+        &:hover {
+          background: #2596be;
+          color: white;
+          transform: translateY(-2px) scale(1.04);
+          box-shadow: 0 4px 16px #2596be33;
+        }
+      }
+    }
+  }
+}
+
+h2 {
+  font-size: 2.2rem;
+  text-align: start;
+  margin: 10px 0;
+  color: #211c24;
+  margin-top: 40px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+hr {
+  margin-bottom: 30px;
+}
+
+.promotion-container,
+.recommended-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  justify-items: center;
+  width: 100%;
+
+  .card {
+    background: linear-gradient(120deg, #f6f6f6 80%, #eaf6ff 100%);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(33, 28, 36, 0.1);
+    overflow: hidden;
+    width: 100%;
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    padding: 18px 16px 20px 16px;
+    margin-bottom: 20px;
+    gap: 0;
+    transition: box-shadow 0.22s, transform 0.22s, border 0.22s,
+      background 0.22s;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUpHomeCard 0.7s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+
+    &:hover {
+      box-shadow: 0 12px 36px rgba(33, 28, 36, 0.16);
+      transform: translateY(-8px) scale(1.035);
+      background: linear-gradient(120deg, #eaf6ff 80%, #f6f6f6 100%);
+      border: 2px solid #2596be;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+
+      .discount {
+        background-color: #056a2d;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 0.95em;
+      }
+
+      .rating {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.98em;
+        color: #ff9800;
+        font-weight: 600;
+
+        img {
+          width: 18px;
+          height: 18px;
+        }
+
+        span {
+          color: #222;
+          font-weight: 500;
+          margin-left: 2px;
+        }
+      }
+    }
+
+    .card-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 12px;
+
+      img {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        display: block;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #eaf6ff;
+        transition: transform 0.22s;
+      }
+    }
+
+    &:hover .card-image img {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+
+      h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0 0 2px 0;
+        color: #211c24;
+      }
+
+      .prices {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 4px;
+
+        .price {
+          font-size: 1rem;
+          text-decoration: line-through;
+          color: #222;
+          font-weight: 500;
+        }
+
+        .promotion-price {
+          font-size: 1.2rem;
+          color: #2fba2f;
+          font-weight: bold;
+        }
+      }
+
+      .buy-btn {
+        margin-top: 6px;
+        background: #2596be;
+        color: #fff;
+        padding: 9px 0;
+        width: 120px;
+        border: none;
+        border-radius: 7px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.18s, box-shadow 0.18s;
+        text-decoration: none;
+
+        &:hover {
+          background: #176b8a;
+          transform: scale(1.06);
+          box-shadow: 0 4px 16px #2596be33;
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeUpHomeCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recommended-container {
+  .card {
+    transition: box-shadow 0.25s, transform 0.25s, border 0.25s;
+    border: 2px solid transparent;
+
+    &:hover {
+      box-shadow: 0 12px 32px rgba(33, 28, 36, 0.18);
+      transform: translateY(-10px) scale(1.04);
+      border: 2px solid #2596be;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .promotion-container,
+  .recommended-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .promotion-container,
+  .recommended-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+
+    .card {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    padding: 30px 0;
+
+    .product-content {
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+
+      .phone-image {
+        width: 90vw;
+        max-width: 320px;
+        height: auto;
+        border-radius: 12px;
+      }
+
+      .product-info {
+        max-width: 95vw;
+        align-items: center;
+        text-align: center;
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        p {
+          font-size: 1rem;
+        }
+
+        .inline,
+        .inline-info {
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
